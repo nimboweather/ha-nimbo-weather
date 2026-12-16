@@ -87,7 +87,7 @@ def from_nowcast(answer: dict[str, Any], now: datetime, rain_soon_minutes: int =
     observed = answer.get("observed_now")
 
     precipitation_now: float | None = None
-    if has_radar:
+    if has_radar and not stale:
         if observed and observed.get("precip_mm_h") is not None:
             precipitation_now = float(observed["precip_mm_h"])
         else:
@@ -120,7 +120,7 @@ def from_nowcast(answer: dict[str, Any], now: datetime, rain_soon_minutes: int =
         precipitation_now=precipitation_now,
         minutes_until_rain=minutes_until_rain,
         minutes_until_dry=minutes_until_dry,
-        precipitation_next_60=_amount_next(minutely, now, 60) if has_radar else None,
+        precipitation_next_60=_amount_next(minutely, now, 60) if has_radar and not stale else None,
         rain_soon=rain_soon,
         summary=(answer.get("summary") or {}).get("text"),
         rain_lasts_past_forecast=lasts_past,

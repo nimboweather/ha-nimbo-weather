@@ -92,4 +92,5 @@ def test_stale(nowcast_answer):
     }
     d = data.from_nowcast(nowcast_answer, NOW)
     assert d.stale and d.rain_soon is None and d.minutes_until_rain is None
+    assert d.precipitation_now is None and d.precipitation_next_60 is None  # the old forecast is not "now"
     assert d.summary.startswith("Forecast delayed")
