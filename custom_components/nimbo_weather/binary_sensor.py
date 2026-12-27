@@ -27,4 +27,5 @@ class NimboRainSoon(NimboEntity, BinarySensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         d = self.coordinator.data
-        return {"minutes_until_rain": d.minutes_until_rain, "summary": d.summary}
+        return {"minutes_until_rain": d.minutes_until_rain, "summary": d.summary,
+                "precipitation_type": d.precipitation_type}

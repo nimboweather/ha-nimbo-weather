@@ -84,7 +84,8 @@ class NimboSensor(NimboEntity, SensorEntity):
         d = self.coordinator.data
         key = self.entity_description.key
         if key == "minutes_until_rain":
-            return {"summary": d.summary, "stale": d.stale, "radar_coverage": d.has_radar, "notice": d.notice}
+            return {"summary": d.summary, "precipitation_type": d.precipitation_type, "stale": d.stale,
+                    "radar_coverage": d.has_radar, "notice": d.notice}
         if key == "minutes_until_dry":
             return {"rain_lasts_past_forecast": d.rain_lasts_past_forecast}
         if key == "issue_time":

@@ -30,6 +30,7 @@ class NimboData:
     precipitation_next_60: float | None  # mm over the next 60 minutes
     rain_soon: bool | None  # rain now or within rain_soon_minutes
     summary: str | None
+    precipitation_type: str | None = None  # rain | snow | mixed | unknown: the first rain period's, else what would fall
     rain_lasts_past_forecast: bool = False
     notice: str | None = None
     data_age_s: int | None = None
@@ -122,7 +123,8 @@ def from_nowcast(answer: dict[str, Any], now: datetime, rain_soon_minutes: int =
         minutes_until_dry=minutes_until_dry,
         precipitation_next_60=_amount_next(minutely, now, 60) if has_radar and not stale else None,
         rain_soon=rain_soon,
-        summary=(answer.get("summary") or {}).get("text"),
+        summary=summary.get("text"),
+        precipitation_type=summary.get("precip_type"),
         rain_lasts_past_forecast=lasts_past,
         notice=answer.get("notice"),
         data_age_s=answer.get("data_age_s"),
